@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Falina M | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <h1>Falina M</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="images/falina.jpg" alt="Falina's Profile Picture" class="profile-pic">
+    <h2>Hello, I'm <span>Falina</span></h2>
+    <p>Aspiring Software Developer</p>
+    <a href="Resume.pdf" class="btn">Download Resume</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I'm a Computer Science student from Anna University, passionate about web development, machine learning, and building cool projects that solve real problems. I love learning, growing, and creating experiences through code.</p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Python</li>
+      <li>DBMS</li>
+      <li>C</li>
+      <li>C++</li>
+    </ul>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>Pizza Store Web App</h3>
+      <p>Full-stack MERN project with admin panel, filtering, and payment integration.</p>
+    </div>
+    
+    <div class="project-card">
+      <h3> House price prediction </h3>
+      <p>Used regression algorithms in Python (scikit-learn) to predict housing prices based on the
+ Boston dataset. Handled data preprocessing, model training, and performance evaluation.</p>
+    </div>
+
+    <div class="project-card">
+      <h3>Customer churn prediction</h3>
+      <p> Built a classification model to predict customer churn in a telecom company using machine
+ learning. Focused on EDA, feature selection, and model accuracy improvement.</p>
+    </div>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: falinam2@example.com</p>
+    <p>LinkedIn: https://www.linkedin.com/in/falina-mohamed-sulthan-525461297</p>
+
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Falina M. All rights reserved.</p>
+  </footer>
+
+  <!-- Fade-in Animation Script -->
+  <script>
+    const sections = document.querySelectorAll('section');
+    const options = { threshold: 0.2 };
+
+    const reveal = (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.animationDelay = '0.2s';
+          observer.unobserve(entry.target);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(reveal, options);
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
